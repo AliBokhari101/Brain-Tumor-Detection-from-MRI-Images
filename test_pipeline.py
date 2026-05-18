@@ -34,16 +34,18 @@ y_test_eval = y_test.copy()
 for model_name, model in models.items():
     if model_name == 'XGBoost':
         predictions = model.predict(X_test) + 1
+        y_prob = model.predict_proba(X_test)
     else:
         predictions = model.predict(X_test)
-
-    results[model_name] = evaluate_model(model_name, y_test, predictions)
+        y_prob = model.predict_proba(X_test)
+    results[model_name] = evaluate_model(model_name, y_test, predictions, y_prob)
 
 compare_models(results)
 
 best_svm = tune_svm(X_train, y_train)
 best_predictions = best_svm.predict(X_test)
-results['SVM Tuned'] = evaluate_model('SVM Tuned', y_test, best_predictions)
+best_prob = best_svm.predict_proba(X_test)
+results['SVM Tuned'] = evaluate_model('SVM Tuned', y_test, best_predictions, best_prob)
 compare_models(results)
 
 joblib.dump(best_svm, 'D:/ML PROJECT/svm_model.pkl')

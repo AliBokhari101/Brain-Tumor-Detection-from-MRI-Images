@@ -8,7 +8,7 @@ from sklearn.decomposition import PCA
 
 
 def train_models(X_train, X_test, y_train, y_test):
-    svm_model = SVC()
+    svm_model = SVC(probability=True)
     svm_model.fit(X_train, y_train)
     svm_predictions = svm_model.predict(X_test)
     svm_accuracy = accuracy_score(y_test, svm_predictions)
